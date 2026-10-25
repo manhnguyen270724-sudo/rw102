@@ -32,4 +32,6 @@ public interface IAccountService {
     boolean updateUsernameById(int id, String newUsername) throws Exception;
 
     ImportResult importAccountsFromCSV(String filePath) throws Exception;
+
+    ImportResult importAccountsFromCSVGeneric(String filePath) throws Exception;
 }

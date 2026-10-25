@@ -4,6 +4,7 @@ import backend.IQLDepartment;
 import backend.controller.DepartmentController;
 import backend.controller.IDepartmentController;
 import entity.Department;
+import entity.ImportResult;
 import utils.ScannerUtils;
 
 import java.util.List;
@@ -163,6 +164,45 @@ public class FunctionDepartment implements IQLDepartment {
             hienThiDepartment();
         } catch (Exception e) {
             System.err.println("\n===> IMPORT DEPARTMENT THẤT BẠI: " + e.getMessage());
+        }
+    }
+
+    // Chức năng Buổi 12: Import Department theo dạng Generic
+    @Override
+    public void importDepartmentTuCSVGeneric() {
+        System.out.println("\n==== IMPORT DEPARTMENT THEO DẠNG GENERIC (BUỔI 12) ====");
+        System.out.print("Nhập đường dẫn file CSV (Nhấn Enter để dùng mặc định 'departments.csv'): ");
+        String filePath = sc.nextLine().trim();
+        if (filePath.isEmpty()) {
+            filePath = "departments.csv";
+        }
+
+        System.out.println("-> Đang kiểm tra và import dữ liệu theo Generic Csv Importer từ file: " + filePath + "...");
+        try {
+            ImportResult result = departmentController.importDepartmentsFromCSVGeneric(filePath);
+            System.out.println("\n================ KẾT QUẢ IMPORT DEPARTMENT (GENERIC) ================");
+            System.out.println("-> Tổng số bản ghi trong file : " + result.getTotalRows());
+            System.out.println("-> Import thành công          : " + result.getSuccessCount() + " phòng ban");
+            System.out.println("-> Số bản ghi bị lỗi          : " + result.getErrorCount());
+
+            if (result.hasErrors()) {
+                System.out.println("\n[!] CẢNH BÁO: Phát hiện " + result.getErrorCount() + " bản ghi bị lỗi!");
+                System.out.println("-> Đã xuất danh sách các dòng lỗi ra file: " + result.getErrorFilePath());
+                System.out.println("\nChi tiết lỗi từng dòng:");
+                for (String err : result.getErrorMessages()) {
+                    System.out.println("   [x] " + err);
+                }
+            }
+
+            if (result.getSuccessCount() > 0) {
+                System.out.println("\n===> ĐÃ IMPORT THÀNH CÔNG " + result.getSuccessCount() + " PHÒNG BAN VÀO CƠ SỞ DỮ LIỆU!");
+                System.out.println("\nDanh sách phòng ban sau khi import:");
+                hienThiDepartment();
+            } else {
+                System.err.println("\n===> KHÔNG CÓ BẢN GHI NÀO ĐƯỢC IMPORT VÀO CƠ SỞ DỮ LIỆU!");
+            }
+        } catch (Exception e) {
+            System.err.println("\n===> IMPORT DEPARTMENT GENERIC THẤT BẠI: " + e.getMessage());
         }
     }
 }

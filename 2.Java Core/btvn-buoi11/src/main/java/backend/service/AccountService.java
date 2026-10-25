@@ -11,6 +11,7 @@ import entity.Department;
 import entity.ImportResult;
 import entity.Position;
 import utils.ScannerUtils;
+import utils.generic.GenericCsvImporter;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -361,6 +362,128 @@ public class AccountService implements IAccountService {
         }
 
         return new ImportResult(totalRows, successCount, failedRows.size(), errorFilePath, errorMessages);
+    }
+
+    /**
+     * Chức năng Buổi 12: Import Account từ file CSV sử dụng GenericCsvImporter<Account>.
+     * Áp dụng Generic Class, Generic Functional Interface và Lambda Expression.
+     */
+    @Override
+    public ImportResult importAccountsFromCSVGeneric(String filePath) throws Exception {
+        Set<String> csvEmails = new HashSet<>();
+        Set<String> csvUsernames = new HashSet<>();
+
+        GenericCsvImporter<Account> importer = new GenericCsvImporter<>(
+                "Account",
+                "Email,Username,FullName,DepartmentID,PositionID,CreateDate",
+                // 1. ICsvRowParser<Account>: Parse mảng cột thành đối tượng Account
+                (columns, lineNumber) -> {
+                    if (columns.length < 5) {
+                        throw new IllegalArgumentException(
+                                "Thiếu dữ liệu! Cần tối thiểu 5 cột: Email, Username, FullName, DepartmentID, PositionID (hiện có " + columns.length + " cột)");
+                    }
+
+                    String email = columns[0].trim();
+                    String username = columns[1].trim();
+                    String fullName = columns[2].trim();
+                    String deptIdStr = columns[3].trim();
+                    String posIdStr = columns[4].trim();
+                    String dateStr = columns.length > 5 ? columns[5].trim() : "";
+
+                    int deptId = 0;
+                    if (!deptIdStr.isEmpty()) {
+                        try {
+                            deptId = Integer.parseInt(deptIdStr);
+                        } catch (NumberFormatException e) {
+                            throw new IllegalArgumentException("Khóa ngoại DepartmentID '" + deptIdStr + "' phải là số nguyên");
+                        }
+                    }
+
+                    int posId = 0;
+                    if (!posIdStr.isEmpty()) {
+                        try {
+                            posId = Integer.parseInt(posIdStr);
+                        } catch (NumberFormatException e) {
+                            throw new IllegalArgumentException("Khóa ngoại PositionID '" + posIdStr + "' phải là số nguyên");
+                        }
+                    }
+
+                    LocalDate createDate = LocalDate.now();
+                    if (!dateStr.isEmpty()) {
+                        try {
+                            createDate = LocalDate.parse(dateStr);
+                        } catch (Exception e) {
+                            throw new IllegalArgumentException("Ngày tạo '" + dateStr + "' không đúng định dạng (yyyy-MM-dd)");
+                        }
+                    }
+
+                    Department dept = new Department(deptId, null);
+                    Position pos = new Position(posId, null);
+                    return new Account(0, email, username, fullName, dept, pos, createDate);
+                },
+                // 2. ICsvRowValidator<Account>: Validate các ràng buộc nghiệp vụ & CSDL
+                (acc, columns, lineNumber) -> {
+                    List<String> errors = new ArrayList<>();
+                    String email = acc.getEmail();
+                    String username = acc.getUsername();
+                    String fullName = acc.getFullName();
+                    int deptId = acc.getDepartment() != null ? acc.getDepartment().getDepartmentId() : 0;
+                    int posId = acc.getPosition() != null ? acc.getPosition().getPositionId() : 0;
+
+                    // 1. Kiểm tra Email
+                    if (email.isEmpty()) {
+                        errors.add("Email không được để trống");
+                    } else if (!ScannerUtils.isValidEmail(email)) {
+                        errors.add("Email không đúng định dạng: " + email);
+                    } else if (csvEmails.contains(email.toLowerCase())) {
+                        errors.add("Email '" + email + "' bị trùng lặp với dòng trước trong file CSV");
+                    } else if (accountRepository.isAccountExistsByEmail(email)) {
+                        errors.add("Email '" + email + "' đã tồn tại trong cơ sở dữ liệu");
+                    }
+
+                    // 2. Kiểm tra Username
+                    if (username.isEmpty()) {
+                        errors.add("Username không được để trống");
+                    } else if (username.length() < 5 || username.length() > 50) {
+                        errors.add("Username phải từ 5 đến 50 ký tự: " + username);
+                    } else if (csvUsernames.contains(username.toLowerCase())) {
+                        errors.add("Username '" + username + "' bị trùng lặp với dòng trước trong file CSV");
+                    } else if (accountRepository.isAccountExistsByUsername(username)) {
+                        errors.add("Username '" + username + "' đã tồn tại trong cơ sở dữ liệu");
+                    }
+
+                    // 3. Kiểm tra FullName
+                    if (fullName.isEmpty()) {
+                        errors.add("FullName không được để trống");
+                    }
+
+                    // 4. Kiểm tra DepartmentID
+                    if (deptId <= 0) {
+                        errors.add("DepartmentID phải là số nguyên dương lớn hơn 0");
+                    } else if (!departmentRepository.isDepartmentExistsById(deptId)) {
+                        errors.add("DepartmentID = " + deptId + " không tồn tại trong hệ thống");
+                    }
+
+                    // 5. Kiểm tra PositionID
+                    if (posId <= 0) {
+                        errors.add("PositionID phải là số nguyên dương lớn hơn 0");
+                    } else if (!positionRepository.isPositionExistsById(posId)) {
+                        errors.add("PositionID = " + posId + " không tồn tại trong hệ thống");
+                    }
+
+                    // Nếu hợp lệ, ghi nhớ email & username đã duyệt
+                    if (errors.isEmpty()) {
+                        csvEmails.add(email.toLowerCase());
+                        csvUsernames.add(username.toLowerCase());
+                    }
+
+                    return errors;
+                },
+                // 3. IBatchSaver<Account>: Batch Insert với Transaction
+                accountRepository::importAccounts
+        );
+
+        return importer.importFromCSV(filePath);
     }
 
     /**

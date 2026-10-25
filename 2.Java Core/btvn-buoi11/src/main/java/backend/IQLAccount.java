@@ -9,4 +9,5 @@ public interface IQLAccount {
     void xoaAccountTheoUsername();
     void updateFullnameTheoUsername();
     void importAccountTuCSV();
+    void importAccountTuCSVGeneric();
 }

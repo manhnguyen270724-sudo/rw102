@@ -7,4 +7,5 @@ public interface IQLDepartment {
     void xoaDepartmentTheoId();
     void updateTenPhongBanTheoId();
     void importDepartmentTuCSV();
+    void importDepartmentTuCSVGeneric();
 }

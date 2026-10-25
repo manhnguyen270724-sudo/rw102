@@ -15,7 +15,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AccountRepository implements IAccountRepository {
+public class AccountRepository implements IAccountRepository, IGenericImportRepository<Account> {
 
     private Account mapRowToAccount(ResultSet rs) throws SQLException {
         Department dept = null;
@@ -401,5 +401,10 @@ public class AccountRepository implements IAccountRepository {
             }
             DatabaseUtils.close(ps, conn);
         }
+    }
+
+    @Override
+    public int[] importBatch(List<Account> entities) throws SQLException {
+        return importAccounts(entities);
     }
 }

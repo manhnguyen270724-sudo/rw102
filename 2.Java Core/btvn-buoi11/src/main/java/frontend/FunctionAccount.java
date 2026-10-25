@@ -422,4 +422,44 @@ public class FunctionAccount implements IQLAccount {
             System.err.println("\n===> IMPORT ACCOUNT THẤT BẠI: " + e.getMessage());
         }
     }
+
+    // Chức năng Buổi 12: Import Account theo dạng Generic
+    @Override
+    public void importAccountTuCSVGeneric() {
+        System.out.println("\n==== IMPORT ACCOUNT THEO DẠNG GENERIC (BUỔI 12) ====");
+        System.out.print("Nhập đường dẫn file CSV (Nhấn Enter để dùng mặc định 'accounts.csv'): ");
+        String filePath = sc.nextLine().trim();
+        if (filePath.isEmpty()) {
+            filePath = "accounts.csv";
+        }
+
+        System.out.println("-> Đang kiểm tra và import dữ liệu theo Generic Csv Importer từ file: " + filePath + "...");
+        try {
+            ImportResult result = accountController.importAccountsFromCSVGeneric(filePath);
+            System.out.println("\n================ KẾT QUẢ IMPORT ACCOUNT (GENERIC) ================");
+            System.out.println("-> Tổng số bản ghi trong file : " + result.getTotalRows());
+            System.out.println("-> Import thành công          : " + result.getSuccessCount() + " account");
+            System.out.println("-> Số bản ghi bị lỗi          : " + result.getErrorCount());
+
+            if (result.hasErrors()) {
+                System.out.println("\n[!] CẢNH BÁO: Phát hiện " + result.getErrorCount() + " bản ghi bị lỗi!");
+                System.out.println("-> Đã xuất danh sách các dòng lỗi ra file: " + result.getErrorFilePath());
+                System.out.println("-> Bạn có thể mở file trên để kiểm tra, sửa lỗi và import lại.");
+                System.out.println("\nChi tiết lỗi từng dòng:");
+                for (String err : result.getErrorMessages()) {
+                    System.out.println("   [x] " + err);
+                }
+            }
+
+            if (result.getSuccessCount() > 0) {
+                System.out.println("\n===> ĐÃ IMPORT THÀNH CÔNG " + result.getSuccessCount() + " ACCOUNT VÀO CƠ SỞ DỮ LIỆU!");
+                System.out.println("\nDanh sách Account sau khi import:");
+                hienThiToanBoAccount();
+            } else {
+                System.err.println("\n===> KHÔNG CÓ BẢN GHI NÀO ĐƯỢC IMPORT VÀO CƠ SỞ DỮ LIỆU!");
+            }
+        } catch (Exception e) {
+            System.err.println("\n===> IMPORT ACCOUNT GENERIC THẤT BẠI: " + e.getMessage());
+        }
+    }
 }

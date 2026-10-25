@@ -1,6 +1,7 @@
 package backend.controller;
 
 import entity.Department;
+import entity.ImportResult;
 
 import java.util.List;
 
@@ -20,4 +21,6 @@ public interface IDepartmentController {
     boolean updateDepartmentName(int id, String newName) throws Exception;
 
     int importDepartmentsFromCSV(String filePath) throws Exception;
+
+    ImportResult importDepartmentsFromCSVGeneric(String filePath) throws Exception;
 }

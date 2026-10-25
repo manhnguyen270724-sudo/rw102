@@ -3,6 +3,8 @@ package backend.service;
 import backend.repository.DepartmentRepository;
 import backend.repository.IDepartmentRepository;
 import entity.Department;
+import entity.ImportResult;
+import utils.generic.GenericCsvImporter;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -148,5 +150,48 @@ public class DepartmentService implements IDepartmentService {
 
         int[] results = departmentRepository.importDepartments(departmentsToImport);
         return results.length;
+    }
+
+    /**
+     * Chức năng Buổi 12: Import Department từ file CSV sử dụng GenericCsvImporter<Department>.
+     * Thể hiện tính tái sử dụng mạnh mẽ của Generic Importer cho nhiều Entity khác nhau.
+     */
+    @Override
+    public ImportResult importDepartmentsFromCSVGeneric(String filePath) throws Exception {
+        java.util.Set<String> csvDeptNames = new java.util.HashSet<>();
+
+        GenericCsvImporter<Department> importer = new GenericCsvImporter<>(
+                "Department",
+                "DepartmentName",
+                // 1. ICsvRowParser<Department>
+                (columns, lineNumber) -> {
+                    if (columns.length < 1) {
+                        throw new IllegalArgumentException("Thiếu dữ liệu! Cần tối thiểu 1 cột: DepartmentName");
+                    }
+                    String name = columns[0].trim();
+                    return new Department(0, name);
+                },
+                // 2. ICsvRowValidator<Department>
+                (dept, columns, lineNumber) -> {
+                    List<String> errors = new java.util.ArrayList<>();
+                    String name = dept.getDepartmentName();
+                    if (name.isEmpty()) {
+                        errors.add("Tên phòng ban không được để trống");
+                    } else if (csvDeptNames.contains(name.toLowerCase())) {
+                        errors.add("Tên phòng ban '" + name + "' bị trùng lặp với dòng trước trong file CSV");
+                    } else if (departmentRepository.isDepartmentExistsByName(name)) {
+                        errors.add("Phòng ban '" + name + "' đã tồn tại trong cơ sở dữ liệu");
+                    }
+
+                    if (errors.isEmpty()) {
+                        csvDeptNames.add(name.toLowerCase());
+                    }
+                    return errors;
+                },
+                // 3. IBatchSaver<Department>
+                departmentRepository::importDepartments
+        );
+
+        return importer.importFromCSV(filePath);
     }
 }

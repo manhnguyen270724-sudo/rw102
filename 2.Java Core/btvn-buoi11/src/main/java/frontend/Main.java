@@ -51,7 +51,8 @@ public class Main {
             System.out.println("6. Xóa account theo username (Buổi 8).");
             System.out.println("7. Update FullName theo username (Buổi 8).");
             System.out.println("8. Import Account từ file CSV (Buổi 11).");
-            System.out.println("9. Quay lại menu chính.");
+            System.out.println("9. Import Account theo dạng Generic (Buổi 12).");
+            System.out.println("10. Quay lại menu chính.");
             System.out.print("Lựa chọn của bạn: ");
             String choice = sc.nextLine().trim();
 
@@ -89,6 +90,10 @@ public class Main {
                     break;
 
                 case "9":
+                    functionAccount.importAccountTuCSVGeneric();
+                    break;
+
+                case "10":
                     return;
 
                 default:
@@ -106,7 +111,8 @@ public class Main {
             System.out.println("4. Xóa department theo id.");
             System.out.println("5. Update tên phòng ban theo id.");
             System.out.println("6. Import Department từ file CSV (Buổi 11).");
-            System.out.println("7. Quay lại menu chính.");
+            System.out.println("7. Import Department theo dạng Generic (Buổi 12).");
+            System.out.println("8. Quay lại menu chính.");
             System.out.print("Lựa chọn của bạn: ");
             String choice = sc.nextLine().trim();
 
@@ -136,6 +142,10 @@ public class Main {
                     break;
 
                 case "7":
+                    functionDepartment.importDepartmentTuCSVGeneric();
+                    break;
+
+                case "8":
                     return;
 
                 default:

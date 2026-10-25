@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DepartmentRepository implements IDepartmentRepository {
+public class DepartmentRepository implements IDepartmentRepository, IGenericImportRepository<Department> {
 
     @Override
     public List<Department> getListDepartments() throws SQLException {
@@ -222,5 +222,10 @@ public class DepartmentRepository implements IDepartmentRepository {
             }
             DatabaseUtils.close(ps, conn);
         }
+    }
+
+    @Override
+    public int[] importBatch(List<Department> entities) throws SQLException {
+        return importDepartments(entities);
     }
 }

@@ -83,4 +83,9 @@ public class AccountController implements IAccountController {
     public ImportResult importAccountsFromCSV(String filePath) throws Exception {
         return accountService.importAccountsFromCSV(filePath);
     }
+
+    @Override
+    public ImportResult importAccountsFromCSVGeneric(String filePath) throws Exception {
+        return accountService.importAccountsFromCSVGeneric(filePath);
+    }
 }

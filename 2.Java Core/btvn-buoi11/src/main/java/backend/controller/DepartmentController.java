@@ -57,4 +57,9 @@ public class DepartmentController implements IDepartmentController {
     public int importDepartmentsFromCSV(String filePath) throws Exception {
         return departmentService.importDepartmentsFromCSV(filePath);
     }
+
+    @Override
+    public entity.ImportResult importDepartmentsFromCSVGeneric(String filePath) throws Exception {
+        return departmentService.importDepartmentsFromCSVGeneric(filePath);
+    }
 }
