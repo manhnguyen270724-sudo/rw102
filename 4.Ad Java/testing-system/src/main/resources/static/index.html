@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing System - Account Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Testing System</p>
+                <h1>Account Management</h1>
+                <p class="subtitle">Manage user accounts and department assignments.</p>
+            </div>
+            <button id="btnAddAccount" class="btn btn-primary" type="button">
+                + Add Account
+            </button>
+        </header>
+
+        <section class="stats-grid" aria-label="Summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Accounts</span>
+                <strong id="totalAccounts" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Departments</span>
+                <strong id="totalDepartments" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Showing</span>
+                <strong id="showingAccounts" class="stat-value">0</strong>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="toolbar">
+                <div class="search-box">
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search by username, full name, or email..."
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="filter-box">
+                    <select id="departmentFilter" aria-label="Filter by department">
+                        <option value="">All Departments</option>
+                    </select>
+                </div>
+                <button id="btnRefresh" class="btn btn-secondary" type="button">Refresh</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Created Date</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accountTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">Loading accounts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Create / Edit Modal -->
+    <div id="accountModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-backdrop" data-close-modal="accountModal"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Account</h2>
+                <button class="icon-btn" type="button" data-close-modal="accountModal" aria-label="Close">&times;</button>
+            </div>
+            <form id="accountForm" novalidate>
+                <input type="hidden" id="accountId">
+                <div class="form-group">
+                    <label for="username">Username <span class="required">*</span></label>
+                    <input id="username" name="username" type="text" maxlength="50" required placeholder="e.g. an.nguyen">
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input id="fullName" name="fullName" type="text" maxlength="100" required placeholder="e.g. Nguyen Van An">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input id="email" name="email" type="email" maxlength="100" required placeholder="e.g. an.nguyen@vti.com">
+                </div>
+                <div class="form-group">
+                    <label for="departmentId">Department</label>
+                    <select id="departmentId" name="departmentId">
+                        <option value="">-- No Department --</option>
+                    </select>
+                </div>
+                <p id="formError" class="form-error hidden"></p>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-close-modal="accountModal">Cancel</button>
+                    <button id="btnSaveAccount" class="btn btn-primary" type="submit">Save Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-backdrop" data-close-modal="deleteModal"></div>
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h2 id="deleteModalTitle">Delete Account</h2>
+                <button class="icon-btn" type="button" data-close-modal="deleteModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete account <strong id="deleteAccountName"></strong>?</p>
+                <p class="muted-text">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" type="button" data-close-modal="deleteModal">Cancel</button>
+                <button id="btnConfirmDelete" class="btn btn-danger" type="button">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
