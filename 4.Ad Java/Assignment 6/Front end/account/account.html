@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Manage Account</title>
+
+        <link
+            rel="stylesheet"
+            media="screen"
+            href="//netdna.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css"
+        />
+        <script src="//code.jquery.com/jquery.js"></script>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+        />
+        <script src="//netdna.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+    </head>
+    <body>
+        <div class="container" style="margin-top: 20px">
+            <ul class="nav nav-tabs" style="margin-bottom: 20px">
+                <li role="presentation">
+                    <a href="../department/department.html">Department</a>
+                </li>
+                <li role="presentation" class="active">
+                    <a href="account.html">Account</a>
+                </li>
+            </ul>
+
+            <div
+                id="pageAlert"
+                class="alert"
+                style="display: none"
+                role="alert"
+            ></div>
+
+            <form
+                action=""
+                method="POST"
+                class="form-horizontal"
+                role="form"
+                onsubmit="event.preventDefault(); loadTable();"
+            >
+                <div class="form-group">
+                    <legend>Manage Account</legend>
+                </div>
+
+                <div class="row" style="margin-bottom: 15px">
+                    <div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+                        <div class="form-group" style="margin-bottom: 0">
+                            <label
+                                for="inputSearch"
+                                class="col-sm-2 control-label"
+                                >Search:</label
+                            >
+                            <div class="col-sm-6">
+                                <input
+                                    type="text"
+                                    name="Search"
+                                    id="inputSearch"
+                                    class="form-control"
+                                    value=""
+                                    placeholder="Search by user name..."
+                                />
+                            </div>
+                            <div class="col-sm-4">
+                                <button
+                                    type="submit"
+                                    class="btn btn-info"
+                                    title="Search"
+                                >
+                                    <span
+                                        class="glyphicon glyphicon-search"
+                                        aria-hidden="true"
+                                    ></span>
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-default"
+                                    onclick="clearSearch()"
+                                    title="Reset"
+                                >
+                                    <span
+                                        class="glyphicon glyphicon-refresh"
+                                        aria-hidden="true"
+                                    ></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 text-right">
+                        <button
+                            type="button"
+                            class="btn btn-success"
+                            onclick="openCreateModal()"
+                        >
+                            <span
+                                class="glyphicon glyphicon-plus"
+                                aria-hidden="true"
+                            ></span>
+                            Add
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>User Name</th>
+                            <th>Full Name</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Create Date</th>
+                            <th style="width: 110px">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="account-table-body"></tbody>
+                </table>
+            </div>
+
+            <div class="modal fade" id="modal-id">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form
+                            id="accountForm"
+                            class="form-horizontal"
+                            novalidate
+                        >
+                            <div class="modal-header">
+                                <button
+                                    type="button"
+                                    class="close"
+                                    data-dismiss="modal"
+                                    aria-hidden="true"
+                                >
+                                    &times;
+                                </button>
+                                <h4 class="modal-title">Create account</h4>
+                            </div>
+
+                            <div class="modal-body">
+                                <div
+                                    id="formErrorAlert"
+                                    class="alert alert-danger"
+                                    style="display: none"
+                                    role="alert"
+                                ></div>
+
+                                <div class="form-group">
+                                    <label
+                                        for="inputEmail"
+                                        class="col-sm-4 control-label"
+                                        >Email:</label
+                                    >
+                                    <div class="col-sm-8">
+                                        <input
+                                            type="email"
+                                            name="Email"
+                                            id="inputEmail"
+                                            class="form-control"
+                                            maxlength="100"
+                                            required="required"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label
+                                        for="inputUserName"
+                                        class="col-sm-4 control-label"
+                                        >User Name:</label
+                                    >
+                                    <div class="col-sm-8">
+                                        <input
+                                            type="text"
+                                            name="UserName"
+                                            id="inputUserName"
+                                            class="form-control"
+                                            maxlength="100"
+                                            required="required"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label
+                                        for="inputFullName"
+                                        class="col-sm-4 control-label"
+                                        >Full Name:</label
+                                    >
+                                    <div class="col-sm-8">
+                                        <input
+                                            type="text"
+                                            name="FullName"
+                                            id="inputFullName"
+                                            class="form-control"
+                                            maxlength="100"
+                                            placeholder="NO NAME"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label
+                                        for="inputDepartmentId"
+                                        class="col-sm-4 control-label"
+                                        >Department:</label
+                                    >
+                                    <div class="col-sm-8">
+                                        <select
+                                            name="DepartmentId"
+                                            id="inputDepartmentId"
+                                            class="form-control"
+                                            required="required"
+                                        >
+                                            <option value="">
+                                                -- Select department --
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label
+                                        for="inputPositionId"
+                                        class="col-sm-4 control-label"
+                                        >Position:</label
+                                    >
+                                    <div class="col-sm-8">
+                                        <select
+                                            name="PositionId"
+                                            id="inputPositionId"
+                                            class="form-control"
+                                            required="required"
+                                        >
+                                            <option value="">
+                                                -- Select position --
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button
+                                    type="button"
+                                    class="btn btn-default"
+                                    data-dismiss="modal"
+                                >
+                                    Close
+                                </button>
+                                <button type="submit" class="btn btn-success">
+                                    Save
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="account.js"></script>
+    </body>
+</html>
