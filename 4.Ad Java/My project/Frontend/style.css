@@ -1,0 +1,107 @@
+﻿body {
+  font: 15px/1.5 Arial, sans-serif;
+  color: #1d395d;
+  --bs-border-color: #c3cfe0;
+  --bs-body-color: #1d395d;
+}
+
+*, *::before, *::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Tiêu đề và menu */
+.sms-shell {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sms-main { display: contents; }
+.sms-topbar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  border-bottom: 1px solid #1d395d;
+}
+
+.sms-topbar, .sms-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+}
+
+.sms-page-title { font-size: 18px; margin: 0; }
+.sms-sidebar { background: #f1f5fa; border-right: 1px solid #c3cfe0; }
+.sms-nav-link { display: block; padding: 9px; text-decoration: none; }
+.sms-content { min-width: 0; padding: clamp(12px, 1.5vw, 28px); }
+.sms-kpi-label, .sms-kpi-value { display: block; }
+
+/* Bảng và biểu mẫu */
+.table th, .table td { border: 1px solid #c3cfe0; vertical-align: middle; }
+.table td:last-child { white-space: nowrap; }
+.form-control, .form-select, .btn { font-size: inherit; border: 1px solid #b4c4da; }
+
+.sms-topbar, .modal-header, .btn {
+  background: #1d395d;
+  color: white;
+}
+
+.sms-topbar .btn, .table .btn {
+  background: transparent;
+  border: 0;
+  padding: 2px 5px;
+}
+
+.sms-topbar .btn { color: white; }
+.modal-header .btn-close { filter: invert(1); }
+.table th, .sms-kpi-card { background: #e2e9f2; }
+.sms-kpi-card { padding: 10px; border: 1px solid #c3cfe0; }
+.sms-kpi-value { display: block; font-weight: bold; font-size: 18px; }
+.table tbody tr:hover > td { background: #edf4ff; }
+a, .table .btn, code { color: #1555dc; }
+a:hover, .table .btn:hover { color: #113d91; text-decoration: underline; }
+.sms-nav-link { color: #1d395d; }
+.sms-nav-link:hover, .pagination .page-link:hover {
+  background: #dce8ff;
+  color: #143c80;
+}
+.sms-nav-link.active, .btn:hover, .sms-topbar .btn:hover {
+  background: #2361ed;
+  color: white;
+}
+.pagination { flex-wrap: wrap; gap: 5px; }
+.pagination .page-link { color: #1d395d; border-color: #b4c4da; }
+.pagination .active .page-link { background: #1d395d; color: white; }
+.pagination button:disabled { opacity: .5; cursor: default; }
+#pageSize { border: 1px solid #b4c4da; padding: 3px; }
+.form-control:focus, .form-select:focus { border-color: #2361ed; }
+:focus-visible { outline: 2px solid #2361ed !important; outline-offset: 2px; }
+.sms-auth-card h1, .sms-auth-card h4 { font-size: 20px; text-align: center; font-weight: bold; }
+.sms-auth-card label { font-weight: 600; }
+.sms-auth-card {
+  max-width: 390px;
+  margin: 8vh auto;
+  padding: 20px;
+  border: 1px solid #1d395d;
+}
+
+#sms-toast-container { position: fixed; right: 12px; top: 12px; z-index: 1100; }
+
+@media (max-width: 760px) {
+  .sms-shell { grid-template-columns: 100%; grid-template-rows: auto auto 1fr; }
+  .sms-sidebar { border: 0; border-bottom: 1px solid #1d395d; }
+  .sms-nav, .sms-topbar > div { display: flex; flex-wrap: wrap; }
+  .sms-nav-link { padding: 5px; }
+}
+
+@media print {
+  .sms-sidebar, .sms-topbar, .btn, .form-select { display: none; }
+  .sms-shell { display: block; min-height: 0; }
+  .table-responsive { overflow: visible; }
+}

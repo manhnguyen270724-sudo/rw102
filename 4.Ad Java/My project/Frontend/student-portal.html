@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cổng thông tin Sinh viên — SMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="sms-shell">
+    <aside class="sms-sidebar" id="student-sidebar">
+      <nav class="sms-nav">
+        <a href="#" class="sms-nav-link active" data-tab="transcript">
+          <span>Bảng điểm &amp; GPA</span>
+        </a>
+        <a href="#" class="sms-nav-link" data-tab="profile">
+          <span>Thông tin cá nhân</span>
+        </a>
+        <a href="#" class="sms-nav-link" data-tab="courses">
+          <span>Lớp &amp; Môn học</span>
+        </a>
+        <a href="#" class="sms-nav-link" data-tab="password">
+          <span>Đổi mật khẩu</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="sms-main">
+      <header class="sms-topbar">
+        <h1 class="sms-page-title">SMS — Cổng thông tin Sinh viên</h1>
+        <div class="d-flex align-items-center gap-3">
+          <span class="small"><strong id="studentHeaderName"></strong></span>
+          <button class="btn btn-sm" onclick="Auth.logout()">
+            Đăng xuất
+          </button>
+        </div>
+      </header>
+
+      <main class="sms-content">
+        <!-- Tab 1: Transcript & GPA -->
+        <section id="tab-transcript">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="sms-kpi-card">
+                <div>
+                  <div class="sms-kpi-label">Điểm trung bình (GPA hệ 4)</div>
+                  <div class="sms-kpi-value" id="kpiGpa">-</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="sms-kpi-card">
+                <div>
+                  <div class="sms-kpi-label">Tổng tín chỉ tích lũy</div>
+                  <div class="sms-kpi-value" id="kpiCredits">-</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="sms-kpi-card">
+                <div>
+                  <div class="sms-kpi-label">Xếp loại học lực</div>
+                  <div class="sms-kpi-value" id="kpiRank">-</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sms-card">
+            <div class="sms-card-header">
+              <div class="d-flex align-items-center gap-2">
+                <label class="fw-semibold small mb-0">Học kỳ:</label>
+                <select id="semesterSelect" class="form-select form-select-sm" style="width:200px;">
+                  <option value="">Tất cả học kỳ</option>
+                </select>
+              </div>
+              <button class="btn btn-sm" onclick="switchTab('profile')">
+                Cập nhật thông tin cá nhân
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table mb-0">
+                <thead>
+                  <tr>
+                    <th>Học kỳ</th>
+                    <th>Mã môn</th>
+                    <th>Tên môn học</th>
+                    <th class="text-center">Tín chỉ</th>
+                    <th class="text-center">Giữa kỳ</th>
+                    <th class="text-center">Cuối kỳ</th>
+                    <th class="text-center">Tổng kết</th>
+                    <th class="text-center">Điểm chữ</th>
+                    <th class="text-center">Kết quả</th>
+                  </tr>
+                </thead>
+                <tbody id="transcriptBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Profile -->
+        <section id="tab-profile" class="d-none">
+          <div class="sms-card p-4" style="max-width:720px;">
+            <h5 class="fw-bold mb-3">Thông tin cá nhân</h5>
+            <form id="profileForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small">Mã sinh viên</label>
+                  <input type="text" class="form-control" id="pCode" disabled>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small">Họ và tên</label>
+                  <input type="text" class="form-control" id="pName" disabled>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small">Lớp / Khoa</label>
+                  <input type="text" class="form-control" id="pClass" disabled>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small">Email</label>
+                  <input type="text" class="form-control" id="pEmail" disabled>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Ngày sinh</label>
+                  <input type="date" class="form-control" id="pDob">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Giới tính</label>
+                  <select class="form-select" id="pGender">
+                    <option value="MALE">Nam</option>
+                    <option value="FEMALE">Nữ</option>
+                    <option value="OTHER">Khác</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Số điện thoại</label>
+                  <input type="text" class="form-control" id="pPhone">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Địa chỉ</label>
+                  <input type="text" class="form-control" id="pAddress">
+                </div>
+              </div>
+              <div class="mt-4">
+                <button type="submit" class="btn">Lưu thay đổi</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Tab 3: Class & Courses -->
+        <section id="tab-courses" class="d-none">
+          <div class="sms-card p-4 mb-4">
+            <h6 class="fw-bold mb-2">Thông tin Lớp hành chính</h6>
+            <div id="myClassInfo"></div>
+          </div>
+          <div class="sms-card">
+            <div class="sms-card-header"><h6 class="fw-bold mb-0">Danh mục Môn học</h6></div>
+            <div class="table-responsive">
+              <table class="table mb-0">
+                <thead>
+                  <tr>
+                    <th>Mã môn</th>
+                    <th>Tên môn học</th>
+                    <th>Số tín chỉ</th>
+                  </tr>
+                </thead>
+                <tbody id="courseListBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Change Password -->
+        <section id="tab-password" class="d-none">
+          <div class="sms-card p-4" style="max-width:460px;">
+            <h5 class="fw-bold mb-3">Đổi mật khẩu cá nhân</h5>
+            <form id="studentPwForm">
+              <div class="mb-3">
+                <label class="form-label">Mật khẩu hiện tại</label>
+                <input type="password" class="form-control" id="spCurrent" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Mật khẩu mới</label>
+                <input type="password" class="form-control" id="spNew" minlength="6" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Xác nhận mật khẩu mới</label>
+                <input type="password" class="form-control" id="spConfirm" minlength="6" required>
+              </div>
+              <button type="submit" class="btn">Cập nhật mật khẩu</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/student-portal.js"></script>
+</body>
+</html>

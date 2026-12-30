@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thống kê &amp; Báo cáo Học lực — SMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="sms-shell">
+    <aside id="sms-sidebar" class="sms-sidebar"></aside>
+    <div class="sms-main">
+      <header id="sms-topbar" class="sms-topbar"></header>
+      <main class="sms-content">
+        <!-- Filters & Export -->
+        <div class="sms-card p-3 mb-4 no-print">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex flex-wrap gap-2">
+              <select id="semesterFilter" class="form-select" style="max-width:200px;">
+                <option value="">Tất cả học kỳ</option>
+              </select>
+              <select id="deptFilter" class="form-select" style="max-width:230px;">
+                <option value="">Tất cả Khoa / Viện</option>
+              </select>
+              <select id="classFilter" class="form-select" style="max-width:200px;">
+                <option value="">Tất cả Lớp</option>
+              </select>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn" id="btnExportCsv">
+                Xuất Excel (CSV)
+              </button>
+              <button class="btn" onclick="window.print()">
+                In / Xuất PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="sms-kpi-card">
+              <div>
+                <div class="sms-kpi-label">Tỷ lệ Qua môn</div>
+                <div class="sms-kpi-value" id="kpiPassRate">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="sms-kpi-card">
+              <div>
+                <div class="sms-kpi-label">Học lực Giỏi / Khá</div>
+                <div class="sms-kpi-value" id="kpiGoodRate">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="sms-kpi-card">
+              <div>
+                <div class="sms-kpi-label">Cần cải thiện (Yếu)</div>
+                <div class="sms-kpi-value" id="kpiWeakCount">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown Table -->
+        <div class="sms-card">
+          <div class="sms-card-header">
+            <h6 class="mb-0 fw-bold">Thống kê học lực theo Lớp / Khoa</h6>
+          </div>
+          <div class="table-responsive">
+            <table class="table mb-0">
+              <thead>
+                <tr>
+                  <th>Lớp</th>
+                  <th>Khoa / Viện</th>
+                  <th class="text-center">Tổng SV</th>
+                  <th class="text-center">Giỏi</th>
+                  <th class="text-center">Khá</th>
+                  <th class="text-center">Trung bình</th>
+                  <th class="text-center">Yếu</th>
+                  <th class="text-center">Tỷ lệ đạt</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
