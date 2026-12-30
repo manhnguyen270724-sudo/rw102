@@ -1,0 +1,28 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.local.properties
+application-local.properties
+application-local.yml
+application-local.yaml
+*.p12
+*.jks
+*.key
+
+# Editor and operating system
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Build output and dependencies
+/Backend/target/
+/Frontend/dist/
+node_modules/
+coverage/
+*.log
+
+# Local archive of the previous exercise
+/docs/testing-system-legacy.zip
